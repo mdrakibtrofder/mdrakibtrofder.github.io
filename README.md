@@ -37,6 +37,7 @@ npx vitest run -t "filters by category"
   `src/test/integration/`.
 - Expected values come from the JSON files, so normal content updates do not break the tests.
   `src/data/data.test.ts` checks the content itself: missing images, invalid links and duplicate entries.
+- [TEST_CASES.md](TEST_CASES.md) describes every test in simple words.
 - Every push to `main` runs the tests first. If one fails, the site is not deployed and the live version stays up.
 
 ## Updating content
