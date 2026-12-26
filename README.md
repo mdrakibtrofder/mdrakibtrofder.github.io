@@ -14,6 +14,31 @@ npm run typecheck  # TypeScript check
 npm run lint
 ```
 
+## Tests
+
+Tests use [Vitest](https://vitest.dev) and [React Testing Library](https://testing-library.com/react).
+
+```sh
+npm test                  # all tests, once
+npm run test:watch        # rerun affected tests while you edit
+npm run test:unit         # components, sections, hooks, helpers and data
+npm run test:integration  # the whole site: routes, menus, theme, sections together
+npm run test:coverage     # all tests, plus a coverage report in coverage/index.html
+```
+
+To run one file, or the tests whose name matches some text:
+
+```sh
+npx vitest run src/features/projects
+npx vitest run -t "filters by category"
+```
+
+- Unit tests sit next to the code they cover (`*.test.ts` or `*.test.tsx`). Integration tests are in
+  `src/test/integration/`.
+- Expected values come from the JSON files, so normal content updates do not break the tests.
+  `src/data/data.test.ts` checks the content itself: missing images, invalid links and duplicate entries.
+- Every push to `main` runs the tests first. If one fails, the site is not deployed and the live version stays up.
+
 ## Updating content
 
 All content lives in `src/data/`. You should not need to edit components to add a course, project or role.
@@ -55,7 +80,8 @@ src/
 ├── types/          TypeScript types for all content
 ├── config/site.ts  navigation groups and section ids
 ├── hooks/          useActiveSection, useScrollToHash
-└── lib/            utils, icons, scroll, stats
+├── lib/            utils, icons, scroll, stats
+└── test/           test setup, helpers and integration tests
 ```
 
 Every section reads its data from `@/data`. To move a section to an API later, replace its import with a
