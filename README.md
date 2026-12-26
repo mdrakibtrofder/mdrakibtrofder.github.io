@@ -29,6 +29,7 @@ All content lives in `src/data/`. You should not need to edit components to add 
 | Workshops | `src/data/workshops.json` |
 | Education (`isMore: true` hides it behind "Show") | `src/data/education.json` |
 | Professional programs | `src/data/programs.json` |
+| Awards and prizes | `src/data/awards.json` |
 | Your supervisors and mentors | `src/data/supervision.json` |
 | Volunteer roles | `src/data/volunteer.json` |
 | Blogs, YouTube, Medium, Local Guide | `src/data/content.json` |
@@ -44,11 +45,11 @@ src/
 ├── app/            App.tsx (routes) and providers.tsx (theme, React Query)
 ├── pages/          HomePage, SectionRoute (/teaching etc.), NotFoundPage
 ├── features/       one folder per section: hero, about, experience, teaching, mentorship,
-│                   workshops, projects, skills, education, programs, certificates,
-│                   supervision, volunteer, content, contact
+│                   workshops, projects, skills, education, programs, awards,
+│                   certificates, supervision, volunteer, content, contact
 ├── components/
 │   ├── layout/     Navigation, Footer, BackToTop, ThemeToggle
-│   ├── common/     Section, ChapterHeader, LogoBox, Tag, ShowMoreButton, ExternalLink
+│   ├── common/     Section, Timeline, LogoBox, Tag, ShowMoreButton, ExternalLink
 │   └── ui/         shadcn/ui components actually in use
 ├── data/           JSON content + index.ts (typed exports)
 ├── types/          TypeScript types for all content
@@ -65,5 +66,5 @@ React Query hook (React Query is already set up in `app/providers.tsx`); the com
 - Light theme by default with a dark mode toggle.
 - Two accent colours: indigo for teaching and research (`academic`), emerald for software work (`engineering`).
   They are defined as CSS variables in `src/index.css` and as Tailwind colours in `tailwind.config.ts`.
-- The page is grouped into parts: About & Experience, Teaching, Software Engineering, Background, Beyond Work, Contact.
+- The navigation is grouped into: About, Teaching, Engineering, Background, Content.
 - Section anchors (`/#teaching`, `/#projects`, ...) and paths (`/teaching`) are unchanged from the previous version.

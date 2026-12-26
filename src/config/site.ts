@@ -39,6 +39,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: "education", label: "Education" },
       { id: "non-academic-program", label: "Programs" },
+      { id: "awards", label: "Awards & Prizes" },
       { id: "certificates", label: "Certificates" },
       { id: "supervision", label: "Supervision" },
       { id: "volunteer", label: "Volunteer" },

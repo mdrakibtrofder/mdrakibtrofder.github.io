@@ -119,6 +119,14 @@ export interface Program {
   logo?: string;
 }
 
+export interface AwardItem {
+  title: string;
+  /** Who gave the award; left out when the title already says it. */
+  issuer?: string;
+  date: string;
+  logo?: string;
+}
+
 export interface Volunteer {
   role: string;
   organization: string;

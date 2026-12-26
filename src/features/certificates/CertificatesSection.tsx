@@ -9,7 +9,9 @@ import type { Certificate } from "@/types";
 import CertificateDetail from "./CertificateDetail";
 import { certificateYear, parseCertificateDate, UNDATED } from "./certificateUtils";
 
+const ALL = "All";
 const PAGE = 12;
+const ALL_PAGE = 30;
 
 const CertificateCard = ({ cert }: { cert: Certificate }) => (
   <Dialog>
@@ -45,8 +47,8 @@ const CertificateCard = ({ cert }: { cert: Certificate }) => (
 );
 
 const CertificatesSection = () => {
-  // Year tabs, newest first; certificates without a readable date go last.
-  const byYear = useMemo(() => {
+  // "All" first, then year tabs, newest first; certificates without a readable date go last.
+  const tabs = useMemo(() => {
     const map = new Map<string, Certificate[]>();
     for (const c of certificates) {
       const y = certificateYear(c.issued_date);
@@ -54,20 +56,22 @@ const CertificatesSection = () => {
       map.get(y)!.push(c);
     }
     map.forEach((list) => list.sort((a, b) => parseCertificateDate(b.issued_date) - parseCertificateDate(a.issued_date)));
-    return [...map.entries()].sort(([a], [b]) => {
+    const byYear = [...map.entries()].sort(([a], [b]) => {
       if (a === UNDATED) return 1;
       if (b === UNDATED) return -1;
       return Number(b) - Number(a);
     });
+    return [[ALL, byYear.flatMap(([, items]) => items)] as [string, Certificate[]], ...byYear];
   }, []);
 
-  const [year, setYear] = useState(byYear[0]?.[0] ?? UNDATED);
-  const [count, setCount] = useState(PAGE);
-  const list = byYear.find(([y]) => y === year)?.[1] ?? [];
+  const [year, setYear] = useState(ALL);
+  const pageSize = year === ALL ? ALL_PAGE : PAGE;
+  const [count, setCount] = useState(ALL_PAGE);
+  const list = tabs.find(([y]) => y === year)?.[1] ?? [];
 
   const select = (y: string) => {
     setYear(y);
-    setCount(PAGE);
+    setCount(y === ALL ? ALL_PAGE : PAGE);
   };
 
   return (
@@ -75,14 +79,14 @@ const CertificatesSection = () => {
       id="certificates"
       eyebrow="Background"
       title="Certificates"
-      description={`${certificates.length} certificates from courses, competitions and events, grouped by year. Click any card for details.`}
+      description={`${certificates.length} certificates from courses, competitions and events. Pick a year to narrow them down. Click any card for details.`}
     >
       <div
         className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
         role="tablist"
         aria-label="Certificate year"
       >
-        {byYear.map(([y, items]) => (
+        {tabs.map(([y, items]) => (
           <button
             key={y}
             type="button"
@@ -110,10 +114,10 @@ const CertificatesSection = () => {
         <div className="mt-8 flex justify-center">
           <button
             type="button"
-            onClick={() => setCount((n) => n + PAGE)}
+            onClick={() => setCount((n) => n + pageSize)}
             className="rounded-full border bg-card px-5 py-2 text-sm font-medium shadow-sm hover:bg-secondary"
           >
-            Load more <Tag className="ml-1">{list.length - count}</Tag>
+            Show more <Tag className="ml-1">{list.length - count}</Tag>
           </button>
         </div>
       )}

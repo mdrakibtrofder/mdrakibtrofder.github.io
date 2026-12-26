@@ -2,6 +2,7 @@
 // Later, any of these can be swapped for an API call (see services/ when added)
 // without touching the components that display them.
 import type {
+  AwardItem,
   Certificate,
   ContentChannels,
   Education,
@@ -27,6 +28,7 @@ import supervisionJson from "./supervision.json";
 import mentorshipJson from "./mentorship.json";
 import workshopsJson from "./workshops.json";
 import programsJson from "./programs.json";
+import awardsJson from "./awards.json";
 import volunteerJson from "./volunteer.json";
 import contentJson from "./content.json";
 // Certificate images and PDFs live in public/certificates, so the details file stays next to them.
@@ -42,6 +44,7 @@ export const supervision = supervisionJson as Supervision[];
 export const mentorship = mentorshipJson as Mentorship[];
 export const workshops = workshopsJson as Workshop[];
 export const programs = programsJson as Program[];
+export const awards = awardsJson as AwardItem[];
 export const volunteer = volunteerJson as Volunteer[];
 export const content = contentJson as ContentChannels;
 export const certificates = (certificatesJson as Certificate[]).filter(
